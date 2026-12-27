@@ -48,6 +48,9 @@ def main() -> int:
         p = json.loads(a.pred.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         if not isinstance(p, dict):
             raise ValueError("answer must be a JSON object")
+        extra = set(p) - {"month", "solar_time", "continent", "country", "latitude", "longitude"}
+        if extra:
+            raise ValueError(f"unexpected keys: {sorted(extra)}")
         t = minutes(p.get("solar_time"))
         terr = None if t is None else (t - minutes(gt["solar_time"]) + 720) % 1440 - 720
         lat, lon = (coord_error(p.get(k), gt[k]) for k in ("latitude", "longitude"))

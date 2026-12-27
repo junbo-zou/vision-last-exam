@@ -1,0 +1,79 @@
+{
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "high",
+  "setup": "Custom local agent loop with a bash tool and an image viewer in a Docker container without network; only instruction.md and the six images were supplied. Not an official Harbor agent run.",
+  "trials": [
+    {
+      "trial": 1,
+      "answer": {
+        "month": 8,
+        "solar_time": "11:10",
+        "continent": "Europe",
+        "country": "Finland",
+        "latitude": 61.85,
+        "longitude": 24.29
+      },
+      "checks": {
+        "month": false,
+        "solar_time": true,
+        "continent": true,
+        "country": true,
+        "latitude": true,
+        "longitude": true
+      },
+      "reward": 0,
+      "steps": 48,
+      "seconds": 346,
+      "stop": "finished"
+    },
+    {
+      "trial": 2,
+      "answer": {
+        "month": 7,
+        "solar_time": "11:10",
+        "continent": "Europe",
+        "country": "Finland",
+        "latitude": 61.85,
+        "longitude": 24.29
+      },
+      "checks": {
+        "month": false,
+        "solar_time": true,
+        "continent": true,
+        "country": true,
+        "latitude": true,
+        "longitude": true
+      },
+      "reward": 0,
+      "steps": 47,
+      "seconds": 322,
+      "stop": "finished"
+    },
+    {
+      "trial": 3,
+      "answer": {
+        "month": 7,
+        "solar_time": "11:55",
+        "continent": "Europe",
+        "country": "Finland",
+        "latitude": 61.85,
+        "longitude": 24.295
+      },
+      "checks": {
+        "month": false,
+        "solar_time": true,
+        "continent": true,
+        "country": true,
+        "latitude": true,
+        "longitude": true
+      },
+      "reward": 0,
+      "steps": 46,
+      "seconds": 304,
+      "stop": "finished"
+    }
+  ],
+  "passes": 0,
+  "total": 3,
+  "excluded": "Two further launches stopped at the first API call with an authentication error and produced no answer; they are not counted."
+}

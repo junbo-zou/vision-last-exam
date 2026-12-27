@@ -13,7 +13,7 @@ Determine when and where the pictures were taken:
 4. `country`: the common English name of the country.
 5. `latitude` and `longitude`: the camera position in decimal degrees (north and east positive), as numbers.
 
-Write a JSON object to `/workspace/answer.json` with exactly this structure (the values below only illustrate the format):
+Write a JSON object to `/workspace/answer.json` with exactly this structure and no duplicate keys (the values below only illustrate the format):
 
 ```json
 {

@@ -7,6 +7,15 @@ import re
 from pathlib import Path
 
 
+def unique_object(pairs):
+    out = {}
+    for key, value in pairs:
+        if key.strip() in out:
+            raise ValueError(f"duplicate key: {key.strip()}")
+        out[key.strip()] = value
+    return out
+
+
 def minutes(raw):
     m = re.fullmatch(r"\s*(\d{1,2}):(\d{2})\s*", raw) if isinstance(raw, str) else None
     if not m or int(m[1]) > 23 or int(m[2]) > 59:
@@ -36,7 +45,7 @@ def main() -> int:
     gt = json.loads(a.gt.read_text(encoding="utf-8"))
     report = {"task": "vle/geo-forest-datetime-001", "checks": {}, "reward": 0, "error": None}
     try:
-        p = json.loads(a.pred.read_text(encoding="utf-8"))
+        p = json.loads(a.pred.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         if not isinstance(p, dict):
             raise ValueError("answer must be a JSON object")
         t = minutes(p.get("solar_time"))

@@ -2,7 +2,6 @@
 """Deterministic verifier for geo-forest-datetime-001."""
 import argparse
 import json
-import math
 import re
 from pathlib import Path
 
@@ -23,20 +22,6 @@ def minutes(raw):
     return int(m[1]) * 60 + int(m[2])
 
 
-def name_ok(raw, accepted):
-    return isinstance(raw, str) and " ".join(raw.lower().split()) in accepted
-
-
-def coord_error(raw, true):
-    if type(raw) not in (int, float):
-        return None
-    try:
-        err = abs(float(raw) - true)
-    except OverflowError:
-        return None
-    return err if math.isfinite(err) else None
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     for name in ("gt", "pred", "reward", "report"):
@@ -48,22 +33,16 @@ def main() -> int:
         p = json.loads(a.pred.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         if not isinstance(p, dict):
             raise ValueError("answer must be a JSON object")
-        extra = set(p) - {"month", "solar_time", "continent", "country", "latitude", "longitude"}
+        extra = set(p) - {"month", "solar_time"}
         if extra:
             raise ValueError(f"unexpected keys: {sorted(extra)}")
         t = minutes(p.get("solar_time"))
         terr = None if t is None else (t - minutes(gt["solar_time"]) + 720) % 1440 - 720
-        lat, lon = (coord_error(p.get(k), gt[k]) for k in ("latitude", "longitude"))
-        tol = gt["coordinate_tolerance_deg"] + 1e-9
         report["checks"] = {
             "month": type(p.get("month")) is int and p["month"] == gt["month"],
             "solar_time": terr is not None and abs(terr) <= gt["time_tolerance_min"],
-            "continent": name_ok(p.get("continent"), gt["continent"]),
-            "country": name_ok(p.get("country"), gt["country"]),
-            "latitude": lat is not None and lat <= tol,
-            "longitude": lon is not None and lon <= tol,
         }
-        report["errors"] = {"solar_time_min": terr, "latitude_deg": lat, "longitude_deg": lon}
+        report["errors"] = {"solar_time_min": terr}
         report["reward"] = int(all(report["checks"].values()))
     except (OSError, ValueError, RecursionError) as e:
         report["error"] = f"cannot read answer: {e}"

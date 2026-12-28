@@ -1,5 +1,6 @@
 {
   "model": "gpt-6.3-astra",
+  "task_version": "All trials used the earlier prompt that also asked for continent, country, latitude and longitude. Month and solar_time were asked and graded the same way as now. The current two-field prompt has not been rerun.",
   "setup": "Custom local agent loop with a bash tool and an image viewer in a Docker container without network; only instruction.md and the six images were supplied. Not an official Harbor agent run.",
   "runs": [
     {

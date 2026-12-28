@@ -5,12 +5,18 @@
 - Solar time of image 1: 12:01:39 - 2 h + 24.29496 deg x 4 min/deg + 3.6 min (equation of time) = 11:42.
 - Month: taken from the capture timestamp.
 
-## Month: shadows and vegetation together
+## Month: region, shadows and vegetation together
 
-1. The solar declination on 19 May (about +19.7 deg) recurs around 24 July. Shadows therefore leave two windows, mid/late May and late July.
-2. In the southern boreal forest the deciduous dwarf shrubs (bilberry) leaf out in May and are in full leaf by July, over evergreen
-   lingonberry. In May the new foliage is still sparse and last year's brown litter shows between the shrubs; by late July the canopy is
-   closed and greener. The six images show the sparse state with visible litter, which selects May.
+The prompt gives no place and no seasonal reference. The solver infers the region and approximate latitude from the scene (boreal pine
+stand with bilberry and lingonberry understorey) and uses knowledge of how that vegetation develops through the year.
+
+1. The solar declination on 19 May (about +19.7 deg) recurs around 24 July. The shadows rule out late August (about +12 to +9 deg) but
+   leave mid/late May and late July.
+2. Deciduous bilberry leafs out in May and is in full leaf by July, over evergreen lingonberry. In May the new foliage is still sparse and
+   brown litter shows between the shrubs; by late July the canopy is closed and greener. The six images show the sparse state, which
+   rules out late July.
+
+Neither cue is enough alone. Together they point to May.
 
 Seasonal check on the same camera (2018, five frames a day around noon, central understorey region, medians):
 
@@ -21,5 +27,5 @@ Seasonal check on the same camera (2018, five frames a day around noon, central 
 | 21-31 May | 0.394 | 0.46 |
 | 21-31 July | 0.401 | 0.37 |
 
-Late August (0.388, 0.58) is as brown as 19 May, but its declination (about +12 to +9 deg) is excluded by the shadows.
+Late August (0.388, 0.58) is as brown as 19 May, but its declination is excluded by the shadows.
 The solver does not receive these reference values; the difference has to be judged from the images and knowledge of boreal phenology.

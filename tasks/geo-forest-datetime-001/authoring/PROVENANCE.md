@@ -15,6 +15,8 @@ stand with bilberry and lingonberry understorey) and uses knowledge of how that 
 2. Deciduous bilberry leafs out in May and is in full leaf by July, over evergreen lingonberry. In May the new foliage is still sparse and
    brown litter shows between the shrubs; by late July the canopy is closed and greener. The six images show the sparse state, which
    rules out late July.
+3. Early June is the closest alternative. The noon sun is about 2 to 3 deg higher than on 19 May (declination about +22 to +23 deg), so
+   shadows are about 8 to 10 percent shorter, and the foliage is already denser. Both cues favour May.
 
 Neither cue is enough alone. Together they point to May.
 
@@ -25,6 +27,7 @@ Seasonal check on the same camera (2018, five frames a day around noon, central 
 | 1-10 May | 0.371 | 0.80 |
 | **19 May** | **0.390** | **0.55** |
 | 21-31 May | 0.394 | 0.46 |
+| 1-10 June | 0.398 | 0.45 |
 | 21-31 July | 0.401 | 0.37 |
 
 Late August (0.388, 0.58) is as brown as 19 May, but its declination is excluded by the shadows.

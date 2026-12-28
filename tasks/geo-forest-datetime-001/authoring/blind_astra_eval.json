@@ -1,9 +1,47 @@
 {
   "model": "gpt-6.3-astra",
-  "task_version": "All trials used the earlier prompt that also asked for continent, country, latitude and longitude. Month and solar_time were asked and graded the same way as now. The current two-field prompt has not been rerun.",
   "setup": "Custom local agent loop with a bash tool and an image viewer in a Docker container without network; only instruction.md and the six images were supplied. Not an official Harbor agent run.",
   "runs": [
     {
+      "prompt": "current two-field prompt",
+      "reasoning_effort": "xhigh",
+      "trials": [
+        {
+          "trial": 1,
+          "answer": {
+            "month": 7,
+            "solar_time": "11:36"
+          },
+          "checks": {
+            "month": false,
+            "solar_time": true
+          },
+          "reward": 0,
+          "steps": 77,
+          "seconds": 782,
+          "stop": "finished"
+        },
+        {
+          "trial": 2,
+          "answer": {
+            "month": 6,
+            "solar_time": "11:32"
+          },
+          "checks": {
+            "month": false,
+            "solar_time": true
+          },
+          "reward": 0,
+          "steps": 73,
+          "seconds": 892,
+          "stop": "finished"
+        }
+      ],
+      "passes": 0,
+      "total": 2
+    },
+    {
+      "prompt": "earlier prompt that also asked for continent, country, latitude and longitude",
       "reasoning_effort": "xhigh",
       "trials": [
         {
@@ -58,6 +96,7 @@
       "excluded": "A third run launched at the same time was cut off at step 62 by an API rate limit before it wrote an answer; it is not counted."
     },
     {
+      "prompt": "earlier prompt that also asked for continent, country, latitude and longitude",
       "reasoning_effort": "high",
       "trials": [
         {
